@@ -1,39 +1,34 @@
-<!--
-This is a template for datasets in the Fatiando a Terra collection.
+# Enhanced Magnetic Model (EMM) 2017
 
-When adding a new dataset, fill out the information below. Search for all
-instances of "CHANGEME" and replace with the relevant information.
+The Gauss coefficients for the Enhanced Magnetic Model 2017. The coefficients
+are stored originally in multiple custom format ASCII files. Here, we'll
+download them and package them in a single netCDF file, which is easier to load.
 
-You probably also want to edit the conda environment.yml file to give the
-environment a new name and add/remove dependencies.
-
-You can delete this comment once done.
--->
-
-# Location - Data type
-
-CHANGEME: A few sentences about the dataset and a plot should go here.
-
-![CHANGEME: The alt text of the image.](preview.jpg)
+![Six panels with red, blue, and white figures showing mostly white (0) for g, h, and their secular variations for the core and g and h for the crustal field](preview.jpg)
 
 | | Summary |
 |--:|:--|
-| File | `CHANGEME.csv` |
-| Size | CHANGEME Mb |
-| Version | [CHANGEME](https://github.com/fatiando-data/CHANGEME/releases/latest) |
-| DOI | https://doi.org/CHANGEME |
+| File | `emm2017.nc` |
+| Size | 5.1 Mb |
+| Version | [v1](https://github.com/fatiando-data/emm2017/releases/latest) |
 | License | [CC-BY](https://creativecommons.org/licenses/by/4.0/) |
-| MD5 | `md5:CHANGEME` |
-| SHA256 | `sha256:CHANGEME` |
-| Source | CHANGEME: Citation and/or link to original data source |
-| Original license | CHANGEME: License (with link) of the original source |
-| Processing code | [`prepare.ipynb`](https://nbviewer.org/github/fatiando-data/CHANGEME/blob/main/prepare.ipynb) |
+| MD5 | `md5:451aba573a42355c90bbfe67f6a67f79` |
+| SHA256 | `sha256:d77e4639f2a13df41bc2eb83095facc745fc2805b5edd9da485beef1e6a47aab` |
+| Source | NOAA NCEI (accessed 2026-12-14). https://www.ncei.noaa.gov/products/enhanced-magnetic-model |
+| Original license | public domain |
+| Processing code | [`prepare.ipynb`](https://nbviewer.org/github/fatiando-data/emm2017/blob/main/prepare.ipynb) |
 
 ## Changes made
 
 > These are the changes made to the original dataset.
 
-* CHANGEME: List here changes made to the original data.
+Reformat as a single netCDF file with the 2 separate core coefficients for
+all epochs and their secular variations, as well as the 2 coefficients for
+the crustal field. Core coefficients and secular variation are 3D arrays with
+the epoch, degree, and order as dimensions. Crustal field coefficients are 2D
+arrays with degree and order as dimensions. Values where degree = 0 or degree
+< order are set to NaN. Metadata was added to the netCDF file and all data and
+coordinate variables.
 
 ## About this repository
 
